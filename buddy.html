@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pick Me! 💖 Gaano mo ako kakilala?</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --pink: #ff5fa2;
+  --purple: #8b5cf6;
+  --blue: #38bdf8;
+  --yellow: #ffd166;
+  --dark: #1e1033;
+  --card: rgba(255, 255, 255, 0.14);
+  --text: #ffffff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Fredoka', sans-serif;
+  color: var(--text);
+  min-height: 100vh;
+  background: radial-gradient(circle at 20% 20%, #5b21b6, transparent 50%),
+              radial-gradient(circle at 80% 80%, #db2777, transparent 50%),
+              var(--dark);
+  overflow-x: hidden;
+  perspective: 1200px;
+}
+
+/* Floating 3D background */
+.bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+.orb {
+  position: absolute; border-radius: 50%;
+  filter: blur(2px);
+  background: radial-gradient(circle at 30% 30%, #fff9, var(--pink) 40%, var(--purple));
+  box-shadow: inset -15px -15px 30px #0005, 0 20px 50px #ff5fa255;
+  animation: float 9s ease-in-out infinite;
+}
+.o1 { width: 140px; height: 140px; top: 8%; left: 6%; }
+.o2 { width: 90px; height: 90px; bottom: 12%; right: 8%; animation-delay: -3s;
+      background: radial-gradient(circle at 30% 30%, #fff9, var(--blue) 40%, #2563eb); }
+.o3 { width: 60px; height: 60px; top: 60%; left: 12%; animation-delay: -5s;
+      background: radial-gradient(circle at 30% 30%, #fff9, var(--yellow) 40%, #f59e0b); }
+
+.cube {
+  position: absolute; width: 50px; height: 50px;
+  background: linear-gradient(135deg, #ffffff55, #ffffff11);
+  border: 2px solid #ffffff66; border-radius: 10px;
+  transform-style: preserve-3d;
+  animation: spin3d 12s linear infinite;
+}
+.c1 { top: 15%; right: 15%; }
+.c2 { bottom: 20%; left: 30%; animation-duration: 16s; }
+.c3 { top: 45%; right: 5%; width: 30px; height: 30px; animation-duration: 9s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(-40px) translateX(20px); }
+}
+@keyframes spin3d {
+  from { transform: rotateX(0) rotateY(0) rotateZ(0); }
+  to   { transform: rotateX(360deg) rotateY(360deg) rotateZ(180deg); }
+}
+
+/* Main stage & 3D card */
+.stage {
+  position: relative; z-index: 1;
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px 16px;
+}
+.card3d {
+  width: 100%; max-width: 520px;
+  background: var(--card);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid #ffffff33;
+  border-radius: 28px;
+  padding: 32px 26px;
+  text-align: center;
+  box-shadow: 0 30px 60px #0007, inset 0 1px 0 #ffffff55;
+  transform-style: preserve-3d;
+  transition: transform 0.15s ease-out;
+}
+.screen { display: none; }
+.screen.active { display: block; animation: flipIn 0.7s cubic-bezier(.2,.9,.3,1.3); }
+@keyframes flipIn {
+  from { opacity: 0; transform: rotateY(-90deg) scale(0.8); }
+  to   { opacity: 1; transform: rotateY(0) scale(1); }
+}
+
+/* 3D logo */
+.logo3d {
+  font-size: clamp(3rem, 14vw, 5rem);
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #fff;
+  text-shadow: 0 1px 0 #e5e5e5, 0 2px 0 #d4d4d4, 0 3px 0 #c4c4c4,
+               0 4px 0 #b4b4b4, 0 5px 0 #a3a3a3, 0 6px 1px #0003,
+               0 10px 20px #0006, 0 0 40px var(--pink);
+  animation: bob 3s ease-in-out infinite;
+}
+.logo3d span { color: var(--yellow); }
+@keyframes bob { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(2deg); } }
+
+h2 { font-size: 1.6rem; margin-bottom: 18px; text-shadow: 0 4px 10px #0005; }
+.sub { opacity: .9; line-height: 1.6; margin: 18px 0 26px; }
+
+/* 3D buttons */
+.btn3d {
+  font-family: inherit; font-size: 1.15rem; font-weight: 600;
+  color: #fff; cursor: pointer;
+  padding: 14px 34px; border: none; border-radius: 16px;
+  background: linear-gradient(180deg, #ff7eb6, var(--pink));
+  box-shadow: 0 8px 0 #b8336f, 0 14px 24px #0006;
+  transition: transform .1s, box-shadow .1s;
+  margin-top: 10px;
+}
+.btn3d:hover { transform: translateY(-3px); box-shadow: 0 11px 0 #b8336f, 0 18px 28px #0006; }
+.btn3d:active { transform: translateY(6px); box-shadow: 0 2px 0 #b8336f, 0 4px 8px #0006; }
+
+/* Form */
+label { display: block; text-align: left; margin: 16px 0 8px; font-weight: 600; }
+input {
+  width: 100%; padding: 13px 16px; border-radius: 14px;
+  border: 2px solid #ffffff44; background: #ffffff1a;
+  color: #fff; font-family: inherit; font-size: 1rem; outline: none;
+  transition: border .2s, box-shadow .2s;
+}
+input::placeholder { color: #ffffffaa; }
+input:focus { border-color: var(--yellow); box-shadow: 0 0 0 4px #ffd16633; }
+
+.pills { display: flex; flex-wrap: wrap; gap: 10px; }
+.pill {
+  flex: 1 1 30%; font-family: inherit; font-size: .95rem; color: #fff;
+  padding: 11px 8px; border-radius: 14px; cursor: pointer;
+  background: #ffffff1a; border: 2px solid #ffffff33;
+  box-shadow: 0 5px 0 #00000044;
+  transition: all .15s;
+}
+.pill:hover { transform: translateY(-2px); }
+.pill.selected {
+  background: linear-gradient(180deg, var(--yellow), #f59e0b);
+  color: var(--dark); border-color: #fff;
+  box-shadow: 0 5px 0 #b45309; transform: translateY(-2px) scale(1.04);
+}
+.error { color: var(--yellow); min-height: 22px; margin-top: 12px; font-weight: 600; }
+
+/* Quiz */
+.topbar { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 10px; }
+.progress { height: 12px; border-radius: 10px; background: #ffffff22; overflow: hidden; margin-bottom: 24px; }
+#bar {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, var(--yellow), var(--pink), var(--purple));
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+  transition: width .5s ease;
+}
+@keyframes shimmer { to { background-position: 200% 0; } }
+
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.choice {
+  font-family: inherit; color: #fff; cursor: pointer;
+  padding: 18px 10px; border-radius: 20px;
+  background: linear-gradient(160deg, #ffffff30, #ffffff0d);
+  border: 2px solid #ffffff44;
+  box-shadow: 0 8px 0 #00000055, 0 12px 20px #0004;
+  transform-style: preserve-3d;
+  transition: transform .2s, box-shadow .2s;
+  opacity: 0; animation: popIn .45s forwards;
+}
+.choice .ico { display: block; font-size: 2.4rem; margin-bottom: 6px; transform: translateZ(30px); }
+.choice .txt { font-size: 1rem; font-weight: 600; }
+.choice:hover { transform: translateY(-5px) rotateX(10deg); }
+.choice.correct { background: linear-gradient(160deg, #4ade80, #16a34a); animation: pulse .5s; }
+.choice.wrong   { background: linear-gradient(160deg, #f87171, #b91c1c); animation: shake .45s; }
+.choice:disabled { cursor: default; }
+.choice.correct, .choice.wrong { opacity: 1; }
+
+@keyframes popIn { from { opacity: 0; transform: scale(.5) rotateX(-60deg); } to { opacity: 1; transform: scale(1); } }
+@keyframes pulse { 50% { transform: scale(1.1); } }
+@keyframes shake { 20%,60% { transform: translateX(-8px); } 40%,80% { transform: translateX(8px); } }
+
+/* Roast / side comment box */
+.roast {
+  min-height: 0; margin-top: 18px; padding: 0 14px; border-radius: 16px;
+  font-weight: 600; font-size: 1.05rem; line-height: 1.5;
+  opacity: 0; transform: translateY(10px) scale(.9); transition: all .3s;
+}
+.roast.show { opacity: 1; transform: none; padding: 14px; }
+.roast.bad  { background: #ff5fa233; border: 2px solid var(--pink); animation: wobble .5s; }
+.roast.good { background: #4ade8033; border: 2px solid #4ade80; }
+@keyframes wobble { 25% { transform: rotate(-3deg); } 75% { transform: rotate(3deg); } }
+
+/* Result */
+.big-emoji { font-size: 5rem; animation: bob 2s ease-in-out infinite; }
+.ring { position: relative; width: 170px; height: 170px; margin: 10px auto; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring-bg { fill: none; stroke: #ffffff22; stroke-width: 12; }
+.ring-fg {
+  fill: none; stroke: var(--yellow); stroke-width: 12; stroke-linecap: round;
+  stroke-dasharray: 327; stroke-dashoffset: 327;
+  transition: stroke-dashoffset 1.6s ease;
+  filter: drop-shadow(0 0 8px var(--yellow));
+}
+#finalScore {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 2.6rem; font-weight: 700;
+}
+.who { font-weight: 600; color: var(--yellow); margin-top: -10px; }
+
+/* Confetti */
+#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; }
+.conf {
+  position: absolute; top: -20px; width: 10px; height: 16px; border-radius: 3px;
+  animation: fall linear forwards;
+}
+@keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+
+@media (max-width: 420px) {
+  .card3d { padding: 26px 18px; }
+  .choice .ico { font-size: 2rem; }
+}
+  </style>
+</head>
+<body>
+  <div class="bg">
+    <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>
+    <span class="cube c1"></span><span class="cube c2"></span><span class="cube c3"></span>
+  </div>
+
+  <main class="stage">
+    <!-- SCREEN 1: WELCOME -->
+    <section id="welcome" class="card3d screen active">
+      <div class="logo3d">PICK <span>ME!</span></div>
+      <p class="sub">Gaano mo ba talaga ako kakilala? 👀<br>15 tanong · 100 points · walang dayaan!</p>
+      <button class="btn3d" onclick="go('identity')">Simulan na! 🚀</button>
+    </section>
+
+    <!-- SCREEN 2: IDENTITY -->
+    <section id="identity" class="card3d screen">
+      <h2>Sino ka? 🤔</h2>
+
+      <label>Pangalan mo</label>
+      <input id="name" type="text" placeholder="Hal. Juan Dela Cruz" maxlength="40">
+
+      <label>Ano kita?</label>
+      <div class="pills" data-field="relation">
+        <button class="pill" data-value="Relative">👨‍👩‍👧 Kamag-anak</button>
+        <button class="pill" data-value="Friend">🤝 Kaibigan</button>
+        <button class="pill" data-value="Classmate">📚 Classmate</button>
+      </div>
+
+      <label>Ilang taon ka na?</label>
+      <input id="age" type="number" min="5" max="100" placeholder="Hal. 19">
+
+      <label>Gender</label>
+      <div class="pills" data-field="gender">
+        <button class="pill" data-value="Male">👦 Male</button>
+        <button class="pill" data-value="Female">👧 Female</button>
+        <button class="pill" data-value="Prefer not to say">🙊 Secret</button>
+      </div>
+
+      <p id="formError" class="error"></p>
+      <button class="btn3d" onclick="startQuiz()">Next ➜</button>
+    </section>
+
+    <!-- SCREEN 3: QUIZ -->
+    <section id="quiz" class="card3d screen">
+      <div class="topbar">
+        <span id="qCount">1 / 15</span>
+        <span id="scoreLive">⭐ 0</span>
+      </div>
+      <div class="progress"><div id="bar"></div></div>
+      <h2 id="question">...</h2>
+      <div id="choices" class="choices"></div>
+      <p id="roast" class="roast"></p>
+    </section>
+
+    <!-- SCREEN 4: RESULT -->
+    <section id="result" class="card3d screen">
+      <div id="emoji" class="big-emoji">🏆</div>
+      <h2 id="resultTitle">...</h2>
+      <div class="ring">
+        <svg viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="52" class="ring-bg"/>
+          <circle cx="60" cy="60" r="52" class="ring-fg" id="ringFg"/>
+        </svg>
+        <span id="finalScore">0</span>
+      </div>
+      <p id="resultMsg" class="sub"></p>
+      <p id="whoInfo" class="who"></p>
+      <p class="sub">📸 I-screenshot mo rin ito at i-send kay Lala!</p>
+      <button class="btn3d" onclick="location.reload()">Ulitin 🔁</button>
+    </section>
+  </main>
+
+  <div id="confetti"></div>
+
+  <script>
+// ================= SETTINGS =================
+// 📝 History: ilagay dito ang Google Form link at entry IDs.
+// Kapag blangko pa, tatakbo pa rin ang game pero walang mase-save na history.
+const GOOGLE_FORM = {
+  url: "",                 // hal. "https://docs.google.com/forms/d/e/XXXX/formResponse"
+  name: "entry.0000000001",
+  relation: "entry.0000000002",
+  age: "entry.0000000003",
+  gender: "entry.0000000004",
+  score: "entry.0000000005",
+  rank: "entry.0000000006",
+};
+
+// ================= MGA TANONG TUNGKOL KAY LALA =================
+// answer = tamang sagot · decoys = maling pagpipilian · roast = side comment kapag mali
+const QUESTIONS = [
+  { q: "Ano ang nickname ko? 🏷️",
+    answer: ["🎀", "Lala"],
+    decoys: [["🌸", "Nel-nel"], ["🍬", "Burat"], ["🐣", "Marinel"], ["💫", "LaLa poh-poh"]],
+    roast: "Una pa lang mali ka na, fikfik ka 🙄" },
+
+  { q: "Anong buwan ang birthday ko? 🎂",
+    answer: ["🌼", "May"],
+    decoys: [["❄️", "January"], ["💘", "February"], ["🎃", "October"], ["🎄", "December"]],
+    roast: "Lah, tanga yarn? 🤨" },
+
+  { q: "Ano ang zodiac sign ko? ✨",
+    answer: ["♉", "Taurus"],
+    decoys: [["♈", "Aries"], ["♊", "Gemini"], ["♌", "Leo"], ["♏", "Scorpio"]],
+    roast: "Mother earth! I love nature kaya TAURUS!!!! Tanga. 🌍" },
+
+  { q: "Saan ako lumaki? 🏡",
+    answer: ["🌾", "Sa probinsya"],
+    decoys: [["🏙️", "Sa Manila"], ["🗽", "Sa abroad"], ["🏝️", "Sa tabi-tabi lang"]],
+    roast: "Abno, kilala mo ba talaga ako!? 😑" },
+
+  { q: "Ano ang paborito kong pagkain? 🍽️",
+    answer: ["🍜", "Spicy ramen at chicken"],
+    decoys: [["🍕", "Pizza"], ["🥗", "Salad"], ["🍣", "Sushi"], ["🍔", "Burger"]], ["🍆""Ice-cream "],
+    roast: "Lah, mali? Patay-gutom ka kasi kesa sakin eh! 😤" },
+
+  { q: "Ano ang paborito kong inumin? 🥤",
+    answer: ["☕", "Kape"],
+    decoys: [["🧋", "Milk tea"], ["🥤", "Softdrinks"], ["🧃", "Juice"], ["🍵", "Green tea"] ["🍼""Robust"],
+    roast: "Kape is life, kahit walang kain! ☕" },
+
+  { q: "Ano ang paborito kong kulay? 🎨",
+    answer: ["💙💚", "Blue at green"],
+    decoys: [["💗", "Pink"], ["❤️", "Red"], ["💜", "Purple"], ["🖤", "Black"]], ["💛💙""Yellow and Blue"]
+    roast: "Tanga amputa. 😒" },
+
+  { q: "Sino ang paborito kong artists? 🎤",
+    answer: ["🌸", "BINI at TWICE"],
+    decoys: [["💜", "BTS"], ["🖤", "BLACKPINK"], ["🎸", "SB19"], ["🎻", "Taylor Swift"]]"👱‍♀️",["Lexi Lore"]
+    roast: "Wala ka talagang alam. 🙄" },
+
+  { q: "Anong K-drama ang favorite ko? 📺",
+    answer: ["🚕", "Taxi Driver at Vagabond"],
+    decoys: [["🍜", "Crash Landing on You"], ["👻", "Goblin"], ["🏫", "True Beauty"], ["🦑", "Squid Game"]], ["🔪""My name"]
+    roast: "Lah, bubu yarn? 🤦‍♀️" },
+
+  { q: "Pet lover ba ako? 🐾",
+    answer: ["🤷‍♀️", "Hindi, wala akong pake"],
+    decoys: [["🐶", "Oo, dog mom ako"], ["🐱", "Oo, cat lady ako"], ["🐠", "May aquarium ako"]]["🦦""Malaking daga"],
+    roast: "I don't hate animals, but I don't care. 😐" },
+
+  { q: "Ano ang ginagawa ko kapag stressed? 😮‍💨",
+    answer: ["🎧", "Music tapos nasa bahay lang, kumakain"],
+    decoys: [["🛍️", "Nagsha-shopping"], ["🏃‍♀️", "Nagja-jogging"], ["🍻", "Nag-iinom kasama barkada"], ["🎮", "Naglalaro ng ML"]], ["😜""Nagdidildo"]
+    roast: "Hampasin kita ng dildo. 😤" },
+
+  { q: "Morning person o night owl ako? 🌙",
+    answer: ["🦉", "Night owl"],
+    decoys: [["🌅", "Morning person"], ["😴", "Tulog buong araw"]],
+    roast: "Di na nga mawala eyebags ko eh, tanga, di mo pa rin alam!? 👀" },
+
+  { q: "Ano ang pet peeve ko? 😠",
+    answer: ["🙅‍♀️", "Insensitive, immature at sinungaling"],
+    decoys: [["🍽️", "Maingay ngumuya"], ["⏰", "Laging late"], ["📱", "Seen-zone"], ["🦶", "Nagtatanggal ng sapatos sa jeep"]],
+    roast: "Ikaw na ngayon ang pet peeve kong tanga ka. 😒" },
+
+  { q: "Ano ang dream ko? 🌟",
+    answer: ["🏆", "Maging successful at stable ang mental at physical"],
+    decoys: [["🎤", "Maging K-pop idol"], ["💍", "Mag-asawa ng mayaman"], ["📸", "Maging sikat na influencer"]],["😳""Mabuntis ng gwapong CEO tapos obsessed sakin"]
+    roast: "Pag naging successful ako sa life, aapakan ko buong pagkatao mo. 💅" },
+
+  { q: "Saan ko gustong mag-travel? ✈️",
+    answer: ["🏔️", "Switzerland"],
+    decoys: [["🗾", "Japan"], ["🇰🇷", "Korea"], ["🗼", "Paris"], ["🗽", "New York"]]"🇨🇳",["China"]
+    roast: "Bubu talaga. 🙄" },
+];
+
+const POINTS_EACH = 100 / QUESTIONS.length;   // 15 tanong, kabuuang 100 points
+let visitor = { name: "", relation: "", age: "", gender: "" };
+let order = [], idx = 0, score = 0;
+
+const $ = id => document.getElementById(id);
+const shuffle = arr => arr.map(v => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map(p => p[1]);
+
+function go(screenId) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  $(screenId).classList.add("active");
+}
+
+// pill buttons (relation / gender)
+document.querySelectorAll(".pills").forEach(group => {
+  group.addEventListener("click", e => {
+    const btn = e.target.closest(".pill");
+    if (!btn) return;
+    group.querySelectorAll(".pill").forEach(p => p.classList.remove("selected"));
+    btn.classList.add("selected");
+    visitor[group.dataset.field] = btn.dataset.value;
+  });
+});
+
+// 3D tilt effect habang gumagalaw ang mouse
+document.addEventListener("mousemove", e => {
+  const card = document.querySelector(".screen.active");
+  if (!card) return;
+  const x = (e.clientX / innerWidth - 0.5) * 12;
+  const y = (e.clientY / innerHeight - 0.5) * -12;
+  card.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+});
+
+function startQuiz() {
+  visitor.name = $("name").value.trim();
+  visitor.age = $("age").value;
+  if (!visitor.name || !visitor.relation || !visitor.age || !visitor.gender) {
+    $("formError").textContent = "Paki-fill up lahat bago mag-next! 😅";
+    return;
+  }
+  order = shuffle([...QUESTIONS]);   // random ang order ng tanong
+  idx = 0; score = 0;
+  go("quiz");
+  showQuestion();
+}
+
+function showQuestion() {
+  const item = order[idx];
+  $("qCount").textContent = `${idx + 1} / ${order.length}`;
+  $("scoreLive").textContent = `⭐ ${Math.round(score)}`;
+  $("bar").style.width = `${(idx / order.length) * 100}%`;
+  $("question").textContent = item.q;
+
+  // 3 random na maling sagot + tamang sagot, tapos i-shuffle
+  const picks = shuffle(item.decoys).slice(0, 3);
+  const options = shuffle([{ opt: item.answer, ok: true }, ...picks.map(d => ({ opt: d, ok: false }))]);
+
+  const box = $("choices");
+  box.innerHTML = "";
+  options.forEach((o, i) => {
+    const b = document.createElement("button");
+    b.className = "choice";
+    b.style.animationDelay = `${i * 0.08}s`;
+    b.innerHTML = `<span class="ico">${o.opt[0]}</span><span class="txt">${o.opt[1]}</span>`;
+    b.onclick = () => pick(b, o.ok);
+    box.appendChild(b);
+  });
+}
+
+function pick(btn, ok) {
+  document.querySelectorAll(".choice").forEach(c => (c.disabled = true));
+  if (ok) {
+    score += POINTS_EACH;
+    btn.classList.add("correct");
+    $("roast").textContent = "✅ Tama! Pasado ka dito.";
+    $("roast").className = "roast show good";
+  } else {
+    btn.classList.add("wrong");     // mali = walang points
+    document.querySelectorAll(".choice").forEach(c => {
+      if (c.querySelector(".txt").textContent === order[idx].answer[1]) c.classList.add("correct");
+    });
+    $("roast").textContent = "💬 " + order[idx].roast;
+    $("roast").className = "roast show bad";
+  }
+  $("scoreLive").textContent = `⭐ ${Math.round(score)}`;
+  setTimeout(() => {
+    $("roast").className = "roast";
+    idx++;
+    idx < order.length ? showQuestion() : finish();
+  }, ok ? 1300 : 3000);   // mas matagal kapag mali para mabasa ang roast
+}
+
+function getRank(s) {
+  if (s === 100) return ["💖", "TRUE FRIEND KITA! 💯", "Grabe, kilalang-kilala mo ako! Ikaw na talaga! 🥹"];
+  if (s >= 80)   return ["😎", "Good Enough!", "Ayos! Konti na lang, true friend na tayo!"];
+  if (s >= 60)   return ["🤝", "Parang kakakilala lang natin…", "Hmm, kailangan pa nating mag-bonding! 😂"];
+  return              ["🙈", "Hindi mo ako kilala!", "Sino ka ba talaga? 😭 Kilalanin mo muna ako!"];
+}
+
+function finish() {
+  const final = Math.round(score);
+  $("bar").style.width = "100%";
+  const [emo, title, msg] = getRank(final);
+  $("emoji").textContent = emo;
+  $("resultTitle").textContent = title;
+  $("resultMsg").textContent = `${visitor.name}, ${msg}`;
+  go("result");
+
+  setTimeout(() => ($("ringFg").style.strokeDashoffset = 327 - (327 * final) / 100), 100);
+  let n = 0;
+  const t = setInterval(() => {
+    $("finalScore").textContent = n;
+    if (n++ >= final) clearInterval(t);
+  }, 15);
+
+  if (final >= 80) confetti();
+
+  // ipakita kung sino ang sumagot (para sa screenshot)
+  $("whoInfo").textContent = `${visitor.relation} · ${visitor.age} y/o · ${visitor.gender}`;
+
+  saveHistory(final, title);
+}
+
+// i-save sa Google Form → lalabas sa Google Sheet mo (history)
+function saveHistory(final, title) {
+  if (!GOOGLE_FORM.url) return;
+  const data = new URLSearchParams();
+  data.append(GOOGLE_FORM.name, visitor.name);
+  data.append(GOOGLE_FORM.relation, visitor.relation);
+  data.append(GOOGLE_FORM.age, visitor.age);
+  data.append(GOOGLE_FORM.gender, visitor.gender);
+  data.append(GOOGLE_FORM.score, final);
+  data.append(GOOGLE_FORM.rank, title);
+  fetch(GOOGLE_FORM.url, { method: "POST", mode: "no-cors", body: data }).catch(() => {});
+}
+
+function confetti() {
+  const colors = ["#ff5fa2", "#ffd166", "#38bdf8", "#8b5cf6", "#4ade80"];
+  for (let i = 0; i < 120; i++) {
+    const c = document.createElement("div");
+    c.className = "conf";
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.background = colors[i % colors.length];
+    c.style.animationDuration = 2 + Math.random() * 3 + "s";
+    c.style.animationDelay = Math.random() * 0.8 + "s";
+    $("confetti").appendChild(c);
+  }
+}
+  </script>
+</body>
+</html>
